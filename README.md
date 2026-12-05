@@ -30,7 +30,7 @@ Current families:
 | `matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `pstack-skills` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack), by [poteto](https://github.com/poteto) |
 | `tstack-skills` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack): `babysit-pr` and `leaving-pr-comments` only |
-| `workflow-skills` | Written here: `council-review`, `ship`, `whats-next` |
+| `workflow-skills` | Written here: `council-review`, `ship`, `whats-next`, `project-setup` |
 
 ## Install on a machine
 
@@ -136,6 +136,10 @@ These skills join the Matt Pocock skills into one flow:
   delete branches, deploy, and report what is next.
 - `whats-next` reports what needs the user, what agents can start, and what
   is in flight.
+- `project-setup` brings a repo up to the workflow in one pull request: agent
+  instructions, glossary, architecture page, one check script, CI, a verify
+  skill and `t3.json`. The checks fail on duplicate code, dead code and broken
+  import rules, and only report on size.
 
 ## Update `pstack-skills` from upstream
 

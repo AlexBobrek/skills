@@ -1,0 +1,5 @@
+interface:
+  display_name: "Project Setup"
+  short_description: "Bring a repo up to the standard agent workflow"
+policy:
+  allow_implicit_invocation: false
