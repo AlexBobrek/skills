@@ -4,7 +4,16 @@ These rules hold in every project. A project's own `AGENTS.md` or `CLAUDE.md` ad
 
 ### Models
 
-- Use the strongest model for design, grilling, specs, and leading a review. Use cheaper models for implementation tickets, and the cheapest for exploration and file reading.
+- Each kind of work has a model. In T3 Code, start the work with `delegate_task` on that model when you are not already on it.
+
+  | Work | Model |
+  | --- | --- |
+  | Design, grilling, specs, leading a build or a review, the merge brief | Claude Fable 5.2 (`claudeAgent`, `claude-fable-5-2`), high effort |
+  | Implementation tickets, review fixes, merges between branches | Gemini 4 Neon (`antigravity`, `gemini-4-neon`), high thought level |
+  | Council seats | Claude Opus 5.5 (`claudeAgent`, `claude-opus-5-5`), Gemini 4 Neon, GPT 6.2 Sol (`codex`, `gpt-6.2-sol`), each at high effort |
+  | Exploration and file reading | The cheapest model of the provider you are on |
+
+- The lead does not write the code of a ticket. It plans, hands each ticket to an implementer, and checks what comes back.
 - When a provider runs out of quota, continue on another provider without asking. Do not wait for the quota to reset. Name the switch in your report.
 
 ### Done

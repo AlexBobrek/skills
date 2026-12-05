@@ -24,17 +24,17 @@ For **spec**, collect the spec, the tickets with their blocking edges, and the m
 
 Read [SEATS.md](SEATS.md) for what each seat looks for and which files it reads.
 
-| Subject | Seat | Provider |
+| Subject | Seat | Model |
 | --- | --- | --- |
-| code | Spec | Claude |
-| code | Architecture and standards | Gemini |
-| code | Bugs | Codex |
-| spec | Testability | Codex |
-| spec | Architecture | Gemini |
+| code | Spec | Claude Opus 5.5 |
+| code | Architecture and standards | Gemini 4 Neon |
+| code | Bugs | GPT 6.2 Sol |
+| spec | Testability | GPT 6.2 Sol |
+| spec | Architecture | Gemini 4 Neon |
 
-A spec gets two seats, both from providers other than the one that wrote it. Swap a seat's provider when it matches the author.
+A spec gets two seats. Every seat starts with a fresh context, and no seat goes to the thread that wrote the subject. A seat may run on the model that wrote the code, because the other two seats do not.
 
-In T3 Code, call `orchestrator_capabilities` and pick one strong current model per provider. Use high effort, never the top effort tiers. Start every seat in the same turn with `delegate_task` (`role: "review"`, `mode: "async"`, shared checkout). Elsewhere, use the harness's subagents, each with a fresh context window, and name the providers you could not reach in the report.
+The standing rules give each model's provider and id. In T3 Code, call `orchestrator_capabilities` to confirm they are offered; when one is gone, take that provider's strongest current model and say so in the report. Use high effort, never the top effort tiers. Start every seat in the same turn with `delegate_task` (`role: "review"`, `mode: "async"`, shared checkout). Elsewhere, use the harness's subagents, each with a fresh context window, and name the providers you could not reach in the report.
 
 **A provider that is unavailable or out of quota does not stop the council.** Give its seat to another provider in a fresh context and write `moved to <provider>` in the results table. Do not wait for a quota reset.
 

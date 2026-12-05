@@ -39,6 +39,20 @@ const Shipped = Schema.Struct({
   next: Schema.String, // the next ready ticket and the command that starts it
 });
 
+// Who does what. The standing rules hold the same table for work outside a workflow.
+const FABLE = {
+  instanceId: "claudeAgent",
+  model: "claude-fable-5-2",
+  options: [{ id: "effort", value: "high" }],
+};
+const MODELS = [
+  "Models: you lead and do not write the code of a ticket yourself. Start every implementer,",
+  "merger and review-fix subagent with `delegate_task` on Gemini 4 Neon (`antigravity`,",
+  "`gemini-4-neon`, thought level high). Council seats run on Claude Opus 5.5, Gemini 4 Neon",
+  "and GPT 6.2 Sol, as the `council-review` skill says. If a provider is out of quota, move",
+  "its work to another provider and name the switch in your reply.",
+].join(" ");
+
 const RULES = [
   "Follow the repository's AGENTS.md or CLAUDE.md and use the terms in its GLOSSARY.md.",
   "Never run anything against the user's real data unless AGENTS.md allows that exact command.",
@@ -64,6 +78,7 @@ workflow(
     let review = yield* agent("spec-review-1", {
       project,
       title: "Milestone: spec review",
+      model: FABLE,
       timeout: "2 hours",
       returns: SpecReview,
       brief: [
@@ -112,6 +127,7 @@ workflow(
     const build = yield* agent("build", {
       project,
       title: "Milestone: build",
+      model: FABLE,
       workspace: { type: "worktree", baseRef: base, startFromOrigin: true },
       timeout: "10 hours",
       brief: [
@@ -121,6 +137,7 @@ workflow(
         "3. Run the project's check script and its verify skill, timings included, until both pass.",
         "4. Commit and push the branch. Do not open a pull request yet.",
         "Reply with what you built, what you could not build, and the evidence for each.",
+        MODELS,
         RULES,
       ].join("\n"),
     });
@@ -200,6 +217,7 @@ workflow(
     const shipped = yield* agent("ship", {
       project,
       title: "Milestone: ship",
+      model: FABLE,
       timeout: "2 hours",
       returns: Shipped,
       brief: [
@@ -220,6 +238,7 @@ workflow(
       yield* agent.try("architecture-scan", {
         project,
         title: "Milestone: architecture scan",
+      model: FABLE,
         timeout: "2 hours",
         brief: [
           `A milestone just merged (${built.value.pullRequest}). Update the main checkout first.`,
