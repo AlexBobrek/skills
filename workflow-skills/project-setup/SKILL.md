@@ -40,7 +40,7 @@ Work on a branch. Change no application code. Take the pieces in this order.
 2. **Architecture page.** Give a fresh subagent the brief in [ARCHITECTURE-BRIEF.md](ARCHITECTURE-BRIEF.md). It writes `ARCHITECTURE.md` from the code as it is.
 3. **Checks.** Follow [CHECKS.md](CHECKS.md) to write `scripts/check` and the CI workflow. Turn the dependency rules of the architecture page into import contracts.
 4. **Verify skill.** If the repo has none and the project has something to run, call the Skill tool with `create-verification-skill`. If it has one, leave it and name its command in the agent instructions.
-5. **T3 Code config.** Write `t3.json` with `defaultThreadEnvMode` set to `worktree`, a setup action that installs every dependency a fresh worktree needs (`runOnWorktreeCreate: true`, `async: false`), and actions for the check script. Add no action that starts the app against real data.
+5. **T3 Code config.** Write `t3.json` with `defaultThreadEnvMode` set to `worktree`, a setup action that installs every dependency a fresh worktree needs (`runOnWorktreeCreate: true`, `async: false`), and actions for the check script. Add no action that starts the app against real data. The file only offers the actions, and the T3 Code settings page has no import from it: when `t3_project_update` is listed, save the same actions to the project with it, and read the project back to confirm.
 6. **Agent instructions.** Write or extend the repo's `AGENTS.md` (or `CLAUDE.md` if that is the file the repo uses) with the sections in [AGENTS-TEMPLATE.md](AGENTS-TEMPLATE.md). Keep what the file already says that is still true. Keep it under about 80 lines: it loads into every session.
 
 ## GitHub settings
@@ -57,6 +57,6 @@ The workflow file is not the whole of CI. Check each of these on GitHub and fix 
 1. Run `scripts/check` and make it pass with no change to application code.
 2. Open a pull request with the `pr` skill's body. Say plainly which checks you left out and why.
 3. Call the Skill tool with `babysit-pr` and stay until CI passes. A test that fails only on the CI runner is a timing race until shown otherwise: read the failure, fix the test's wait, and do not delete or skip it.
-4. Report: the pull request, each piece added, each piece left out, the worst offenders the checks found (largest files, duplicated blocks, dead code) as candidates for refactor tickets, and the steps only the user can do, such as importing the `t3.json` actions in T3 Code Settings.
+4. Report: the pull request, each piece added, each piece left out, the worst offenders the checks found (largest files, duplicated blocks, dead code) as candidates for refactor tickets, and any step only the user can do.
 
 The setup is done when CI is green on the pull request. Merging it is the user's decision.
