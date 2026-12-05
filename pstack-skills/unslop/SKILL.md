@@ -22,7 +22,7 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 3. **Superficial -ing phrases.** "highlighting...", "ensuring...", "reflecting...", "showcasing...", "fostering...". Delete or expand with real sources.
 5. **Vague attributions.** "Experts believe", "Industry reports suggest", "Some critics argue". Name the source or delete.
 
-6. **Defined terminology** If the project defines specific terms in CONTEXT.md, use them where possible
+6. **Defined terminology** If the project defines specific terms in GLOSSARY.md (or the older CONTEXT.md), use them where possible
 
 ### Language
 
