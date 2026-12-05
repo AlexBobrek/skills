@@ -16,10 +16,11 @@ Does the code do what the spec and tickets asked?
 
 Does the change keep the codebase organized, or does it add bulk?
 
-Read `ARCHITECTURE.md`, `GLOSSARY.md`, `docs/adr/` and the repo's coding standards files first. Read the modules the diff touches and their neighbours, not only the diff. Use the vocabulary of the `codebase-design` skill: module, interface, depth, seam, adapter.
+Load the `codebase-design` skill first and judge by its principles: deep modules, the deletion test, and the interface as the test surface. Then read `ARCHITECTURE.md`, `GLOSSARY.md`, `docs/adr/` and the repo's coding standards files. Read the modules the diff touches and their neighbours, not only the diff.
 
 - **Duplication.** New code that repeats logic the repo already has. Name the existing function or module.
 - **Shallow modules.** A new module whose interface is nearly as large as its implementation. Apply the deletion test: would deleting it concentrate complexity, or only move it?
+- **Splitting for size.** A file or function split only to pass a size limit, where the pieces know about each other and callers now learn more. That makes modules shallower. Name the deep module the code should have been instead.
 - **Module plan.** Where the code departs from the module plan in the spec, or from the dependency directions in `ARCHITECTURE.md`.
 - **Dead code.** Code the change made unreachable and left in place, and flags, options or parameters nothing uses.
 - **Growth.** Lines added out of proportion to what the spec asked for. Name what could be deleted or folded together.
@@ -50,10 +51,11 @@ Can an agent build this spec and prove it works without asking the user anything
 
 Is the module plan the smallest sound way to build this?
 
-Read `ARCHITECTURE.md`, `GLOSSARY.md`, `docs/adr/` and the modules the plan names. Use the vocabulary of the `codebase-design` skill.
+Load the `codebase-design` skill first and judge by its principles. Then read `ARCHITECTURE.md`, `GLOSSARY.md`, `docs/adr/` and the modules the plan names.
 
 - For each new behaviour, name the existing module that should take it. Challenge every new module: what does the repo already have that could do this?
 - Name what the feature makes obsolete and whether the plan deletes it.
 - Check the plan against the dependency directions in `ARCHITECTURE.md` and against the ADRs.
 - Name each interface the plan widens, and a narrower alternative when you see one.
+- Prefer a plan that deepens an existing module over one that adds a module beside it.
 - If the spec has no module plan, that is a blocker.
