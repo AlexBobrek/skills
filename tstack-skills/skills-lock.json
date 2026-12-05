@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "source": "t3dotgg/tstack",
+  "syncedCommit": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
+  "syncedAt": "2026-12-05",
+  "skills": {
+    "babysit-pr": {
+      "source": "t3dotgg/tstack",
+      "sourceType": "github",
+      "skillPath": "skills/babysit-pr/SKILL.md",
+      "sha256": "602fc949a5674894b28b363d0ae2474dff2a20006013dc4b40243d4fbfe5b640"
+    },
+    "leaving-pr-comments": {
+      "source": "t3dotgg/tstack",
+      "sourceType": "github",
+      "skillPath": "skills/leaving-pr-comments/SKILL.md",
+      "sha256": "ea7bb2e542d7eff5e60c14d947ddab2cf3ddf58896a632f69ef4a52c938691fd"
+    }
+  }
+}

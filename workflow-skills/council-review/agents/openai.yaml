@@ -1,0 +1,3 @@
+interface:
+  display_name: "Council Review"
+  short_description: "Three reviewers from three providers, one seat each, two rounds"

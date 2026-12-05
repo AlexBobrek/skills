@@ -7,8 +7,8 @@
 #   DRY_RUN=1 ./install.sh       print what would change, change nothing
 #
 # For the standard Claude, Codex and Antigravity targets, also sync
-# default-skills.txt into a managed block in ~/.claude/CLAUDE.md,
-# ~/.codex/AGENTS.md and ~/.gemini/GEMINI.md.
+# default-skills.txt and standing-rules.md into a managed block in
+# ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md and ~/.gemini/GEMINI.md.
 #
 # A family is a top-level directory of this repo. A skill is a directory in a
 # family that contains SKILL.md. Each skill is linked as <target>/<skill-name>.
@@ -146,6 +146,12 @@ sync_defaults() {
     # skills, so that vendored skills stay equal to their upstream source.
     printf '%s\n' '' \
       'These rules apply to prose that you write. They do not apply to code, commands, identifiers, quoted text, or text that you did not write and were not asked to revise. A format that the user or an invoked skill specifies takes precedence: keep its markers, labels and layout exactly, and apply these rules to the words inside it. A term that the project glossary defines takes precedence over a word list. When you edit a document, follow its conventions for headings, quotes and punctuation.' >> "$tmp"
+    # Standing rules: plain instructions that hold in every project. They sit
+    # in the same managed block, so a later run replaces them with the rest.
+    if [ -s "$REPO/standing-rules.md" ]; then
+      printf '\n' >> "$tmp"
+      cat "$REPO/standing-rules.md" >> "$tmp"
+    fi
     printf '%s\n' "$end" >> "$tmp"
   fi
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "What's Next"
+  short_description: "Report the next work from issues, PRs and branches"

@@ -10,6 +10,7 @@ into Claude Code, Codex and Google Antigravity.
 README.md
 install.sh
 default-skills.txt          skill names to load for every response
+standing-rules.md           instructions written into every agent's global file
 <family>/                  a group of skills from one source
   skills-lock.json         optional: upstream source + hash per skill
   <skill>/
@@ -28,6 +29,8 @@ Current families:
 | --- | --- |
 | `matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `pstack-skills` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack), by [poteto](https://github.com/poteto) |
+| `tstack-skills` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack): `babysit-pr` and `leaving-pr-comments` only |
+| `workflow-skills` | Written here: `council-review`, `ship`, `whats-next` |
 
 ## Install on a machine
 
@@ -53,6 +56,9 @@ read the linked skill at the start of each task.
 The section ends with a scope paragraph: the default skills apply only to
 prose that the agent writes, and a format from the user or an invoked skill,
 a glossary term, or the conventions of an edited document take precedence.
+After that paragraph the installer appends `standing-rules.md`: the model
+routing, the definition of done and the flow rules that hold in every
+project. Edit that file and rerun the installer to change them.
 The installer preserves instructions outside the marked section and replaces
 only that section on later runs. Removing a name from `default-skills.txt` and
 rerunning the installer removes its default instruction but keeps its skill
@@ -98,7 +104,38 @@ The installer reports the family for each new link, such as
 skill. Upstream groups skills into category directories
 (`skills/engineering/tdd`), but this repo keeps them flat
 (`matt-pocock-skills/tdd`). To update, copy each upstream skill directory over
-the one in this repo, then review the diff.
+the one in this repo, then review the diff. Record the upstream commit in
+`syncedCommit`. The `computedHash` values date from the first import and are
+not updated.
+
+Last synced on 2026-12-05. Keep these local differences when you update:
+
+- `grilling`, `wayfinder` and `domain-modeling` carry the route-decision
+  edits from commit `a4176d7`: the user decides route decisions, the agent
+  decides leaf decisions and lists them as Assumed, and the agent derives code
+  identifiers from the glossary.
+- `resolving-merge-conflicts` no longer exists upstream. The copy here stays.
+- Upstream renamed `CONTEXT.md` to `GLOSSARY.md`. Projects use `GLOSSARY.md`.
+
+## Update `tstack-skills` from upstream
+
+`tstack-skills/skills-lock.json` gives the upstream commit and the SHA-256 of
+each `SKILL.md`. Only two skills are vendored. `babysit-pr` asks for
+`leaving-pr-comments` when it replies on a pull request. The other tstack
+skills (`council`, `sol-loop`, `full-send`) are not installed:
+`council-review` in `workflow-skills` takes their place.
+
+## `workflow-skills`
+
+These skills join the Matt Pocock skills into one flow:
+
+- `council-review` reviews a spec or a branch with one reviewer each from
+  Claude, Gemini and Codex. Each reviewer holds one seat (`SEATS.md`), the
+  lead checks every finding against the source, and the budget is two rounds.
+- `ship` runs after the user approves a pull request: merge, close issues,
+  delete branches, deploy, and report what is next.
+- `whats-next` reports what needs the user, what agents can start, and what
+  is in flight.
 
 ## Update `pstack-skills` from upstream
 
