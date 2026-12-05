@@ -30,7 +30,7 @@ Current families:
 | `matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `pstack-skills` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack), by [poteto](https://github.com/poteto) |
 | `tstack-skills` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack): `babysit-pr` and `leaving-pr-comments` only |
-| `workflow-skills` | Written here: `council-review`, `ship`, `whats-next`, `project-setup` |
+| `workflow-skills` | Written here: `council-review`, `merge-brief`, `ship`, `whats-next`, `project-setup` |
 
 ## Install on a machine
 
@@ -132,6 +132,9 @@ These skills join the Matt Pocock skills into one flow:
 - `council-review` reviews a spec or a branch with one reviewer each from
   Claude, Gemini and Codex. Each reviewer holds one seat (`SEATS.md`), the
   lead checks every finding against the source, and the budget is two rounds.
+- `merge-brief` prepares the merge decision for a user who does not read
+  code: one screen of text, and screenshots, a recording or before-and-after
+  output sized to the change.
 - `ship` runs after the user approves a pull request: merge, close issues,
   delete branches, deploy, and report what is next.
 - `whats-next` reports what needs the user, what agents can start, and what

@@ -22,6 +22,7 @@ Say plainly what you did not run and why. "Should work" is not a result.
 - Use the terms in the project's `GLOSSARY.md`. Read `ARCHITECTURE.md` before adding a module.
 - Where a skill ends a milestone branch with `code-review`, run `council-review` instead. `code-review` is still right for a single ticket.
 - Update the project's verify skill with `maintain-verification-skill` before implementing a spec, so that the new behaviour has checks waiting for it.
+- Before you ask the user to approve a merge, run `merge-brief`. The user does not read the diff.
 - When the user approves a merge, run `ship`. Do not ask for the merge, the issue clean-up and the branch clean-up one at a time.
 - End a report with the next ready ticket and the command that starts it, so the user does not have to ask what is next.
 - Use the T3 Code pull request and issue tools when they are listed. Fall back to `gh` when one fails, and say that you did.

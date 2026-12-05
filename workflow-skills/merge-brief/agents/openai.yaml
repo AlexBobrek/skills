@@ -1,0 +1,3 @@
+interface:
+  display_name: "Merge Brief"
+  short_description: "One screen and sized evidence for a merge decision"
