@@ -31,6 +31,7 @@ Current families:
 | `pstack-skills` | [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack), by [poteto](https://github.com/poteto) |
 | `tstack-skills` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack): `babysit-pr` and `leaving-pr-comments` only |
 | `workflow-skills` | Written here: `council-review`, `merge-brief`, `ship`, `whats-next`, `project-setup` |
+| `t3-workflows` | T3 Code workflow files, copied to `~/.t3/workflows` |
 
 ## Install on a machine
 
@@ -181,3 +182,19 @@ In `maintain-verification-skill`:
 
 Both skills have an `agents/openai.yaml` that turns off implicit invocation in
 Codex, to match `disable-model-invocation: true`.
+
+## `t3-workflows`
+
+`milestone.ts` takes one spec from review to shipped in T3 Code. It asks the
+user twice: before building, with the council's verdict on the spec, and
+before merging, with the merge brief. Between the two it builds on a worktree,
+runs the checks and the verify skill, runs `council-review`, opens the pull
+request and waits for CI. After the merge it runs `ship` and an architecture
+scan that files refactor tickets.
+
+```sh
+t3 workflow start milestone --key <short-name> \
+  --input '{"project":"/abs/path/to/repo","spec":"<URL of the spec issue>"}'
+```
+
+Workflows are a Labs feature of T3 Code. Turn them on in Settings, Labs.

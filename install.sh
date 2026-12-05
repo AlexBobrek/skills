@@ -230,3 +230,19 @@ EOF
     "$HOME/.gemini/config/skills") sync_defaults "$HOME/.gemini/GEMINI.md" antigravity "$target" ;;
   esac
 done
+
+# T3 Code workflows. The server reads ~/.t3/workflows and reloads on change.
+# These are copies, not links: a run in flight must not see a half-edited file.
+if [ -d "$HOME/.t3" ] && [ -d "$REPO/t3-workflows" ]; then
+  echo "T3 Code workflows -> $HOME/.t3/workflows"
+  run mkdir -p "$HOME/.t3/workflows"
+  for src in "$REPO"/t3-workflows/*.ts; do
+    [ -e "$src" ] || continue
+    dest="$HOME/.t3/workflows/$(basename "$src")"
+    if [ -e "$dest" ] && cmp -s "$src" "$dest"; then
+      continue
+    fi
+    echo "  copy          $(basename "$src")"
+    run cp "$src" "$dest"
+  done
+fi
