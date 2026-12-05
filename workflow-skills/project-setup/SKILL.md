@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Give a repo everything the standard workflow assumes, so that agents can build, check, verify and review in it without the user steering. The result is one pull request that passes its own CI.
 
+The skill has two branches. An **existing project** has code and tests: follow the steps below. A **new project** has no code yet, or no repo: read [NEW-PROJECT.md](NEW-PROJECT.md) first, because several pieces wait until there is something to check.
+
 `AlexBobrek/swu-analysis` is the reference: its `AGENTS.md`, `ARCHITECTURE.md`, `scripts/check`, `.github/workflows/ci.yml` and `t3.json` show each piece for a Python package with a web front end.
 
 ## 1. Explore
@@ -40,6 +42,15 @@ Work on a branch. Change no application code. Take the pieces in this order.
 4. **Verify skill.** If the repo has none and the project has something to run, call the Skill tool with `create-verification-skill`. If it has one, leave it and name its command in the agent instructions.
 5. **T3 Code config.** Write `t3.json` with `defaultThreadEnvMode` set to `worktree`, a setup action that installs every dependency a fresh worktree needs (`runOnWorktreeCreate: true`, `async: false`), and actions for the check script. Add no action that starts the app against real data.
 6. **Agent instructions.** Write or extend the repo's `AGENTS.md` (or `CLAUDE.md` if that is the file the repo uses) with the sections in [AGENTS-TEMPLATE.md](AGENTS-TEMPLATE.md). Keep what the file already says that is still true. Keep it under about 80 lines: it loads into every session.
+
+## GitHub settings
+
+The workflow file is not the whole of CI. Check each of these on GitHub and fix what you can with `gh`:
+
+- GitHub Actions is enabled for the repo, and the first run of the workflow appears on the pull request.
+- The triage and `wayfinder:` labels exist.
+- The repo's automated pull request review (Codex, or whichever the user has) covers this repo. If you cannot tell, say so in the report.
+- Whether the default branch can require the CI check before a merge. Small fixes may merge automatically only when it does. If the user's GitHub plan does not allow that rule on this repo, say so, and the merge stays with the user.
 
 ## 3. Prove
 
