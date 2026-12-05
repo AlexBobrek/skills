@@ -20,10 +20,10 @@ Load the `codebase-design` skill first and judge by its principles: deep modules
 
 - **Duplication.** New code that repeats logic the repo already has. Name the existing function or module.
 - **Shallow modules.** A new module whose interface is nearly as large as its implementation. Apply the deletion test: would deleting it concentrate complexity, or only move it?
-- **Splitting for size.** A file or function split only to pass a size limit, where the pieces know about each other and callers now learn more. That makes modules shallower. Name the deep module the code should have been instead.
+- **Splitting without a seam.** Code cut into several files or functions that know about each other, so that callers now learn more. That makes modules shallower. Name the deep module the code should have been instead.
 - **Module plan.** Where the code departs from the module plan in the spec, or from the dependency directions in `ARCHITECTURE.md`.
 - **Dead code.** Code the change made unreachable and left in place, and flags, options or parameters nothing uses.
-- **Growth.** Lines added out of proportion to what the spec asked for. Name what could be deleted or folded together.
+- **Growth.** Lines added out of proportion to what the spec asked for. Name what could be deleted or folded together. If the repo's checks print a size report, use it to decide where to look. Size alone is never a finding: a long file can be a deep module.
 - **Smells.** The lead pastes the smell baseline from the `code-review` skill below this line. Apply it, and apply any documented standard the code breaks.
 - **Decisions.** Do not reopen a choice an ADR records, unless the diff shows real friction from it.
 
