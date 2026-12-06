@@ -1,0 +1,3 @@
+interface:
+  display_name: "Milestone"
+  short_description: "Lead one spec from review to shipped, with two questions to the user"
