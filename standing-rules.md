@@ -28,10 +28,18 @@ Say plainly what you did not run and why. "Should work" is not a result.
 
 ### Flow
 
+- Some skills are hidden from the Skill tool because only a person may start them. When a rule, a skill or a brief names one that the Skill tool does not list, that naming is the start: read its `SKILL.md` in your skills folder (`~/.claude/skills/<name>/`, `~/.codex/skills/<name>/` or `~/.gemini/config/skills/<name>/`) and follow it. Do not report it as not installed.
 - Use the terms in the project's `GLOSSARY.md`. Read `ARCHITECTURE.md` before adding a module.
 - Where a skill ends a milestone branch with `code-review`, run `council-review` instead. `code-review` is still right for a single ticket.
 - Update the project's verify skill with `maintain-verification-skill` before implementing a spec, so that the new behaviour has checks waiting for it.
 - Before you ask the user to approve a merge, run `merge-brief`. The user does not read the diff.
 - When the user approves a merge, run `ship`. Do not ask for the merge, the issue clean-up and the branch clean-up one at a time.
-- End a report with the next ready ticket and the command that starts it, so the user does not have to ask what is next.
+- A spec with tickets is built as one milestone, not one ticket per thread. In T3 Code, when the spec and its tickets are filed, start the milestone workflow yourself and give the user the run. Its first question to the user is the approval to build.
+
+  ```sh
+  t3 workflow start milestone --key <short-name> --input '{"project":"<repo folder>","spec":"<spec issue URL>"}'
+  ```
+
+  Where workflows are not available, run `council-review` on the spec, ask the user to approve it, then run `implement-spec`.
+- End a report with the next ready ticket and the command that starts it, so the user does not have to ask what is next. A ticket is ready only when every ticket that blocks it is closed or merged to the milestone branch. For a milestone in flight, the next command continues the milestone, not a single ticket.
 - Use the T3 Code pull request and issue tools when they are listed. Fall back to `gh` when one fails, and say that you did.
